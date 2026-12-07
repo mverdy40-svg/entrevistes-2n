@@ -1,0 +1,6 @@
+ENTREVISTES 2N
+Aplicació Flask amb base de dades SQLite i calendari compartit. No usa Google Calendar.
+Data provisional: dilluns 11/01/2027. Canviar START_DATE abans de rebre reserves; no canviar-la amb reserves existents.
+Per publicar: allotjament Python amb HTTPS, disc persistent privat i un únic servei amb accés a la mateixa base de dades. Configurar START_DATE (AAAA-MM-DD), ADMIN_PASSWORD (forta i única), SECRET_KEY (aleatòria i persistent), DB_PATH (ruta persistent privada). HTTPS=1 per defecte. Instal·lar pip install -r requirements.txt i iniciar gunicorn app:app. Afegir limitació d'intents d'accés al servidor, còpies de seguretat i política de supressió de dades. Validar amb l'escola abans de publicar. No és una aplicació auditada de seguretat.
+Prova local: HTTPS=0 ADMIN_PASSWORD=una-contrasenya-de-prova python app.py ; obrir http://127.0.0.1:8000. No utilitzar aquest mode en producció.
+Les famílies poden reservar sense compte; no hi ha verificació d'identitat ni límit per família. El docent pot cancel·lar una reserva fent clic al nom i tornar-la a crear. No s'envien correus de confirmació. La base de dades impedeix reserves simultànies del mateix espai. Les dades no s'inclouen en l'API pública.
